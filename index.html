@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Organizando Objetivos Futuros</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Objetivos Futuros com Matemática Aplicada</h1>
+    <form id="goalForm">
+      <label for="goalName">Nome do Objetivo</label>
+      <input type="text" id="goalName" placeholder="Ex: Comprar um carro" required />
+
+      <label for="initialAmount">Valor Inicial (R$)</label>
+      <input type="number" id="initialAmount" min="0" step="0.01" placeholder="Ex: 1000" required />
+
+      <label for="monthlyContribution">Aporte Mensal (R$)</label>
+      <input type="number" id="monthlyContribution" min="0" step="0.01" placeholder="Ex: 500" required />
+
+      <label for="goalValue">Valor do Objetivo (R$)</label>
+      <input type="number" id="goalValue" min="0" step="0.01" placeholder="Ex: 20000" required />
+
+      <label for="interestRate">Taxa de Juros Mensal (%)</label>
+      <input type="number" id="interestRate" min="0" step="0.01" placeholder="Ex: 0.5" required />
+
+      <button type="submit">Calcular Tempo para Atingir</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    document.getElementById('goalForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const goalName = document.getElementById('goalName').value;
+      const initialAmount = parseFloat(document.getElementById('initialAmount').value);
+      const monthlyContribution = parseFloat(document.getElementById('monthlyContribution').value);
+      const goalValue = parseFloat(document.getElementById('goalValue').value);
+      const interestRate = parseFloat(document.getElementById('interestRate').value) / 100;
+
+      let months = 0;
+      let amount = initialAmount;
+
+      if (initialAmount >= goalValue) {
+        document.getElementById('result').textContent = `Você já atingiu o objetivo "${goalName}"! 🎉`;
+        return;
+      }
+
+      while (amount < goalValue && months < 1000) {
+        amount = amount * (1 + interestRate) + monthlyContribution;
+        months++;
+      }
+
+      if (months === 1000) {
+        document.getElementById('result').textContent = `Com esses valores, o objetivo "${goalName}" não será atingido em um período razoável.`;
+      } else {
+        const years = Math.floor(months / 12);
+        const remMonths = months % 12;
+
+        document.getElementById('result').textContent = 
+          `Para atingir o objetivo "${goalName}" você precisará de aproximadamente ${years} ano(s) e ${remMonths} mês(es).`;
+      }
+    });
+  </script>
+</body>
+</html>
